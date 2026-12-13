@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --bg: #061326;
-  --fg: #ffffff;
-  --teal: #14b8a6;
+  --bg: #f4fafc;
+  --fg: #35296e;
+  --teal: #3eaec4;
 }
 
 * {
@@ -30,6 +30,6 @@ body {
 }
 
 ::selection {
-  background: #14b8a6;
-  color: #061326;
+  background: #3eaec4;
+  color: #ffffff;
 }

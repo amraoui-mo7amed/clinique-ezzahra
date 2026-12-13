@@ -118,13 +118,13 @@ export default function App() {
   };
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-[#061326] text-white">
+    <div ref={rootRef} className="min-h-screen bg-[#F4FAFC] text-[#35296E]">
       <AnimatePresence>
         {!loaded && (
           <motion.div
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.55 } }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040C18]"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white"
           >
             <BrandLogo />
           </motion.div>
@@ -132,23 +132,23 @@ export default function App() {
       </AnimatePresence>
 
       {/* Emergency Command Header */}
-      <div className="bg-[#14B8A6] text-[#061326] py-2.5 px-6 text-xs font-bold">
+      <div className="bg-[#35296E] text-white py-2.5 px-6 text-xs font-semibold">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
           <span className="uppercase tracking-[0.18em]">
             URGENCES &amp; HOSPITALISATION 24H/24 · ZOUAGHI, CONSTANTINE
           </span>
-          <a href="tel:+213798220636" className="underline">
+          <a href="tel:+213798220636" className="text-[#3EAEC4] underline">
             Ligne Urgence : 0798 22 06 36
           </a>
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#061326]/90 border-b border-white/10">
+      <header className="sticky top-0 z-40 backdrop-blur-xl bg-white/90 border-b border-[#35296E]/10">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <a href="#"><BrandLogo /></a>
           <button
             onClick={() => setModalOpen(true)}
-            className="rounded-full bg-[#14B8A6] text-[#061326] px-6 py-2.5 text-xs uppercase tracking-[0.16em] font-bold hover:bg-white transition-colors"
+            className="rounded-full bg-[#35296E] text-white px-6 py-2.5 text-xs uppercase tracking-[0.16em] font-bold hover:bg-[#3EAEC4] transition-colors"
           >
             Admission / RDV
           </button>
@@ -156,35 +156,38 @@ export default function App() {
       </header>
 
       {/* Civic Hospital Hero */}
-      <section className="py-16 px-6 border-b border-white/10">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-end">
+      <section className="py-16 px-6 bg-white border-b border-[#35296E]/10">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8">
-            <div className="zahra-cmd text-xs uppercase tracking-[0.22em] text-[#14B8A6] font-semibold mb-4">
+            <div className="zahra-cmd text-xs uppercase tracking-[0.22em] text-[#3EAEC4] font-semibold mb-4">
               15, Boulevard des Cliniques · Zouaghi, Constantine
             </div>
-            <h1 className="zahra-cmd font-display text-5xl sm:text-7xl leading-[1.01]">
+            <h1 className="zahra-cmd font-display text-5xl sm:text-7xl leading-[1.01] text-[#35296E]">
               Chirurgie pluridisciplinaire &amp;{' '}
-              <span className="italic text-[#14B8A6]">urgences</span> 24/7.
+              <span className="italic text-[#3EAEC4]">urgences</span> 24/7.
             </h1>
-          </div>
-          <div className="lg:col-span-4 zahra-cmd space-y-4">
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="mt-6 text-base text-[#35296E]/75 max-w-2xl leading-relaxed">
               Neurochirurgie, chirurgie viscérale, orthopédie, urologie, maternité, pédiatrie et
               imagerie médicale à Constantine.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <button
                 onClick={() => setModalOpen(true)}
-                className="rounded-full bg-[#14B8A6] text-[#061326] px-6 py-3 text-sm font-bold"
+                className="rounded-full bg-[#35296E] text-white px-7 py-3.5 text-sm font-bold hover:bg-[#3EAEC4] transition-colors"
               >
                 Rendez-vous
               </button>
               <a
                 href="tel:+213798220636"
-                className="rounded-full border border-white/25 px-6 py-3 text-sm inline-flex items-center gap-2"
+                className="rounded-full border border-[#35296E]/25 px-7 py-3.5 text-sm font-semibold inline-flex items-center gap-2 hover:border-[#3EAEC4]"
               >
-                <Phone className="w-4 h-4 text-[#14B8A6]" /> 0798 22 06 36
+                <Phone className="w-4 h-4 text-[#3EAEC4]" /> 0798 22 06 36
               </a>
+            </div>
+          </div>
+          <div className="lg:col-span-4 zahra-cmd flex justify-center">
+            <div className="rounded-3xl bg-[#F4FAFC] border border-[#3EAEC4]/30 p-8 shadow-sm">
+              <img src="/logo.jpg" alt="Logo officiel Clinique Ezzahra" className="w-48 h-48 object-contain mx-auto" />
             </div>
           </div>
         </div>
@@ -200,8 +203,8 @@ export default function App() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`rounded-full px-6 py-3 text-xs uppercase tracking-[0.18em] font-semibold transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-[#14B8A6] text-[#061326]'
-                    : 'bg-[#0B1B34] text-slate-300 border border-white/10 hover:border-[#14B8A6]'
+                    ? 'bg-[#35296E] text-white'
+                    : 'bg-white text-[#35296E] border border-[#35296E]/15 hover:border-[#3EAEC4]'
                 }`}
               >
                 {tab.label}
@@ -223,13 +226,13 @@ export default function App() {
                 return (
                   <div
                     key={item.title}
-                    className="rounded-3xl bg-[#0B1B34] border border-white/10 p-8"
+                    className="rounded-3xl bg-white border border-[#35296E]/10 p-8 shadow-sm"
                   >
-                    <Icon className="w-6 h-6 text-[#14B8A6] mb-6" />
-                    <h3 className="font-display text-2xl sm:text-3xl text-white mb-3">
+                    <Icon className="w-6 h-6 text-[#3EAEC4] mb-6" />
+                    <h3 className="font-display text-2xl sm:text-3xl text-[#35296E] mb-3">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-slate-300 leading-relaxed">{item.desc}</p>
+                    <p className="text-sm text-[#35296E]/75 leading-relaxed">{item.desc}</p>
                   </div>
                 );
               })}
@@ -247,30 +250,30 @@ export default function App() {
             <a
               key={p.num}
               href={p.href}
-              className="rounded-3xl bg-[#0B1B34] border border-white/10 p-7 hover:border-[#14B8A6] transition-colors"
+              className="rounded-3xl bg-white border border-[#35296E]/10 p-7 hover:border-[#3EAEC4] transition-colors shadow-sm"
             >
-              <div className="text-xs uppercase tracking-widest text-[#14B8A6]">{p.label}</div>
-              <div className="font-display text-3xl text-white mt-2">{p.num}</div>
+              <div className="text-xs uppercase tracking-widest text-[#3EAEC4] font-semibold">{p.label}</div>
+              <div className="font-display text-3xl text-[#35296E] mt-2">{p.num}</div>
             </a>
           ))}
         </div>
-        <div className="max-w-7xl mx-auto mt-5 rounded-3xl bg-[#0B1B34] border border-white/10 p-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div className="flex items-center gap-3 text-sm text-slate-300">
-            <MapPin className="w-5 h-5 text-[#14B8A6]" />
+        <div className="max-w-7xl mx-auto mt-5 rounded-3xl bg-[#35296E] text-white p-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="flex items-center gap-3 text-sm text-white/85">
+            <MapPin className="w-5 h-5 text-[#3EAEC4]" />
             <span>15, Boulevard des Cliniques, Zouaghi, Constantine</span>
           </div>
           <a
             href="https://www.google.com/maps/search/?api=1&query=Clinique+Ezzahra+Constantine"
             target="_blank"
             rel="noreferrer"
-            className="rounded-full bg-[#14B8A6] text-[#061326] px-6 py-2.5 text-sm font-bold inline-flex items-center gap-2"
+            className="rounded-full bg-[#3EAEC4] text-white px-6 py-2.5 text-sm font-bold inline-flex items-center gap-2 hover:bg-white hover:text-[#35296E] transition-colors"
           >
             Google Maps <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
       </section>
 
-      <footer className="py-8 px-6 border-t border-white/10 text-xs text-slate-400 text-center">
+      <footer className="py-8 px-6 border-t border-[#35296E]/10 text-xs text-[#35296E]/60 text-center">
         © {new Date().getFullYear()} Clinique Médico-Chirurgicale Ezzahra (مصحة الزهراء) — Constantine.
       </footer>
 
@@ -280,28 +283,28 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#35296E]/70 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-[#0B1B34] border border-white/15 rounded-3xl max-w-lg w-full p-8 relative"
+              className="bg-white border border-[#35296E]/15 rounded-3xl max-w-lg w-full p-8 relative"
             >
-              <button onClick={() => setModalOpen(false)} className="absolute top-6 right-6 w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
+              <button onClick={() => setModalOpen(false)} className="absolute top-6 right-6 w-9 h-9 rounded-full bg-[#35296E]/10 flex items-center justify-center text-[#35296E]">
                 <X className="w-4 h-4" />
               </button>
               {submitted ? (
                 <div className="py-10 text-center">
-                  <CheckCircle2 className="w-12 h-12 text-[#14B8A6] mx-auto mb-4" />
-                  <h3 className="font-display text-3xl text-white">Demande enregistrée</h3>
+                  <CheckCircle2 className="w-12 h-12 text-[#3EAEC4] mx-auto mb-4" />
+                  <h3 className="font-display text-3xl text-[#35296E]">Demande enregistrée</h3>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <h3 className="font-display text-3xl text-white">Prendre Rendez-vous</h3>
-                  <input required type="text" placeholder="Nom complet" className="w-full rounded-xl bg-[#061326] border border-white/15 px-4 py-3 text-sm text-white" />
-                  <input required type="tel" placeholder="Téléphone" className="w-full rounded-xl bg-[#061326] border border-white/15 px-4 py-3 text-sm text-white" />
-                  <button type="submit" className="w-full rounded-full bg-[#14B8A6] text-[#061326] py-3.5 text-sm font-bold">
+                  <h3 className="font-display text-3xl text-[#35296E]">Prendre Rendez-vous</h3>
+                  <input required type="text" placeholder="Nom complet" className="w-full rounded-xl bg-[#F4FAFC] border border-[#35296E]/20 px-4 py-3 text-sm text-[#35296E]" />
+                  <input required type="tel" placeholder="Téléphone" className="w-full rounded-xl bg-[#F4FAFC] border border-[#35296E]/20 px-4 py-3 text-sm text-[#35296E]" />
+                  <button type="submit" className="w-full rounded-full bg-[#35296E] text-white py-3.5 text-sm font-bold">
                     Confirmer
                   </button>
                 </form>

@@ -54,15 +54,15 @@ export default function InteractiveTool({ onBook }) {
 
   return (
     <section className="py-20 px-6">
-      <div className="max-w-7xl mx-auto rounded-[2rem] bg-[#0B1B34] border border-white/10 p-8 sm:p-12">
+      <div className="max-w-7xl mx-auto rounded-[2rem] bg-white border border-[#35296E]/10 p-8 sm:p-12 shadow-sm">
         <div className="max-w-2xl mb-10">
-          <span className="text-xs uppercase tracking-[0.25em] text-[#14B8A6] font-semibold">
+          <span className="text-xs uppercase tracking-[0.25em] text-[#3EAEC4] font-semibold">
             Guide d&apos;Admission Rapide
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl text-white mt-2">
+          <h2 className="font-display text-3xl sm:text-4xl text-[#35296E] mt-2">
             Préparez votre venue à la Clinique Ezzahra
           </h2>
-          <p className="mt-2 text-sm text-slate-300">
+          <p className="mt-2 text-sm text-[#35296E]/70">
             Sélectionnez votre pôle pour connaître la ligne directe et les documents nécessaires.
           </p>
         </div>
@@ -75,12 +75,14 @@ export default function InteractiveTool({ onBook }) {
                 onClick={() => setSelected(a)}
                 className={`w-full text-left rounded-2xl p-4 border transition-colors ${
                   selected.id === a.id
-                    ? 'border-[#14B8A6] bg-[#14B8A6]/15 text-white'
-                    : 'border-white/10 bg-[#061326] text-slate-300 hover:border-white/25'
+                    ? 'border-[#35296E] bg-[#35296E] text-white'
+                    : 'border-[#35296E]/10 bg-[#F4FAFC] text-[#35296E] hover:border-[#3EAEC4]'
                 }`}
               >
                 <div className="text-sm font-medium">{a.title}</div>
-                <div className="text-xs text-[#14B8A6] mt-1">{a.phone}</div>
+                <div className={`text-xs mt-1 ${selected.id === a.id ? 'text-[#3EAEC4]' : 'text-[#3EAEC4]'}`}>
+                  {a.phone}
+                </div>
               </button>
             ))}
           </div>
@@ -92,21 +94,21 @@ export default function InteractiveTool({ onBook }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="rounded-3xl bg-[#061326] border border-white/10 p-7 sm:p-8"
+                className="rounded-3xl bg-[#F4FAFC] border border-[#35296E]/10 p-7 sm:p-8"
               >
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#35296E]/10">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#14B8A6]">
+                    <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#3EAEC4] font-semibold">
                       <ShieldAlert className="w-3.5 h-3.5" />
                       Ligne Directe Pôle
                     </span>
-                    <h3 className="font-display text-2xl sm:text-3xl text-white mt-1">
+                    <h3 className="font-display text-2xl sm:text-3xl text-[#35296E] mt-1">
                       {selected.title}
                     </h3>
                   </div>
                   <a
                     href={selected.href}
-                    className="rounded-full bg-[#14B8A6] text-[#061326] px-5 py-2.5 text-sm font-bold hover:bg-white transition-colors inline-flex items-center gap-2"
+                    className="rounded-full bg-[#3EAEC4] text-white px-5 py-2.5 text-sm font-bold hover:bg-[#35296E] transition-colors inline-flex items-center gap-2"
                   >
                     <Phone className="w-4 h-4" />
                     {selected.phone}
@@ -114,21 +116,21 @@ export default function InteractiveTool({ onBook }) {
                 </div>
 
                 <div className="mt-6 space-y-3">
-                  <div className="text-xs uppercase tracking-widest text-slate-400">
+                  <div className="text-xs uppercase tracking-widest text-[#35296E]/60 font-semibold">
                     Documents &amp; consignes :
                   </div>
                   {selected.docs.map((d) => (
-                    <div key={d} className="flex items-start gap-3 text-sm text-slate-200">
-                      <CheckSquare className="w-4 h-4 text-[#14B8A6] shrink-0 mt-0.5" />
+                    <div key={d} className="flex items-start gap-3 text-sm text-[#35296E]">
+                      <CheckSquare className="w-4 h-4 text-[#3EAEC4] shrink-0 mt-0.5" />
                       <span>{d}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-7 pt-5 border-t border-white/10 flex justify-end">
+                <div className="mt-7 pt-5 border-t border-[#35296E]/10 flex justify-end">
                   <button
                     onClick={onBook}
-                    className="text-xs uppercase tracking-[0.18em] font-semibold text-[#14B8A6] hover:text-white transition-colors"
+                    className="text-xs uppercase tracking-[0.18em] font-semibold text-[#35296E] hover:text-[#3EAEC4] transition-colors"
                   >
                     Planifier une consultation / admission →
                   </button>
