@@ -16,7 +16,6 @@ import {
   X,
   CheckCircle2,
 } from 'lucide-react';
-import Scene3D from './components/Scene3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -224,8 +223,51 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 h-[420px] sm:h-[520px] lg:h-[560px]">
-            <Scene3D scrollProgress={scrollProgress} />
+          <div className="lg:col-span-6 zahra-hero">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.6 }}
+              className="rounded-[2.25rem] bg-[#0B1B34] border border-[#14B8A6]/30 p-8 sm:p-10 relative overflow-hidden"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 pb-6">
+                <div>
+                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#14B8A6] font-semibold">
+                    Constantine · Zouaghi
+                  </span>
+                  <div className="font-display text-3xl text-white mt-1">
+                    مصحة الزهراء · 24/7
+                  </div>
+                </div>
+                <Activity className="w-7 h-7 text-[#14B8A6]" />
+              </div>
+
+              <div className="mt-6 grid sm:grid-cols-2 gap-3">
+                {[
+                  'Urgences 24h/24 & 7j/7',
+                  'Neurochirurgie & Neurologie',
+                  'Chirurgie Viscérale & Urologie',
+                  'Orthopédie & Traumatologie',
+                  'Maternité & Néonatologie',
+                  'Imagerie & Laboratoire',
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-2xl bg-[#061326] border border-white/10 px-4 py-3 text-sm text-slate-200 flex items-center gap-2.5"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#14B8A6] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                <span>15, Boulevard des Cliniques</span>
+                <a href="tel:+213798220636" className="text-[#14B8A6] font-bold hover:text-white">
+                  0798 22 06 36 →
+                </a>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
